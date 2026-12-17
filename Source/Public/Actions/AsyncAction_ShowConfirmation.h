@@ -1,8 +1,8 @@
 // Copyright Epic Games, Inc. All Rights Reserved.
-// Use of this file is governed by the Unreal Engine End User License Agreement in LICENSE.txt (https://www.unrealengine.com/eula), unless a custom license from Epic governs your use.
 
 #pragma once
 
+#include "GameplayTagContainer.h"
 #include "Kismet/BlueprintAsyncActionBase.h"
 
 #include "UObject/ObjectPtr.h"
@@ -28,17 +28,17 @@ class UAsyncAction_ShowConfirmation : public UBlueprintAsyncActionBase
 public:
 	UFUNCTION(BlueprintCallable, BlueprintCosmetic, meta = (BlueprintInternalUseOnly = "true", WorldContext = "InWorldContextObject"))
 	static UAsyncAction_ShowConfirmation* ShowConfirmationYesNo(
-		UObject* InWorldContextObject, FText Title, FText Message
+		UObject* InWorldContextObject, FText Title, FText Message, FGameplayTag InLayer
 	);
 
 	UFUNCTION(BlueprintCallable, BlueprintCosmetic, meta = (BlueprintInternalUseOnly = "true", WorldContext = "InWorldContextObject"))
 	static UAsyncAction_ShowConfirmation* ShowConfirmationOkCancel(
-		UObject* InWorldContextObject, FText Title, FText Message
+		UObject* InWorldContextObject, FText Title, FText Message, FGameplayTag InLayer
 	);
 
 	UFUNCTION(BlueprintCallable, BlueprintCosmetic, meta = (BlueprintInternalUseOnly = "true", WorldContext = "InWorldContextObject"))
 	static UAsyncAction_ShowConfirmation* ShowConfirmationCustom(
-		UObject* InWorldContextObject, UCommonGameDialogDescriptor* Descriptor
+		UObject* InWorldContextObject, UCommonGameDialogDescriptor* Descriptor, FGameplayTag InLayer 
 	);
 
 	virtual void Activate() override;
@@ -58,4 +58,6 @@ private:
 
 	UPROPERTY(Transient)
 	TObjectPtr<UCommonGameDialogDescriptor> Descriptor;
+
+	FGameplayTag Layer;
 };

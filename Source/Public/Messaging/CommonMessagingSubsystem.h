@@ -1,14 +1,15 @@
 // Copyright Epic Games, Inc. All Rights Reserved.
-// Use of this file is governed by the Unreal Engine End User License Agreement in LICENSE.txt (https://www.unrealengine.com/eula), unless a custom license from Epic governs your use.
 
 #pragma once
 
+#include "GameplayTagContainer.h"
 #include "Subsystems/LocalPlayerSubsystem.h"
 
 #include "CommonMessagingSubsystem.generated.h"
 
 #define UE_API COMMONGAME_API
 
+class UCommonGameDialog;
 class FSubsystemCollectionBase;
 class UCommonGameDialogDescriptor;
 class UObject;
@@ -33,7 +34,7 @@ DECLARE_DELEGATE_OneParam(FCommonMessagingResultDelegate, ECommonMessagingResult
 /**
  * 
  */
-UCLASS(MinimalAPI, config = Game)
+UCLASS(MinimalAPI)
 class UCommonMessagingSubsystem : public ULocalPlayerSubsystem
 {
 	GENERATED_BODY()
@@ -45,11 +46,16 @@ public:
 	UE_API virtual void Deinitialize() override;
 	UE_API virtual bool ShouldCreateSubsystem(UObject* Outer) const override;
 
-	UE_API virtual void ShowConfirmation(UCommonGameDialogDescriptor* DialogDescriptor, FCommonMessagingResultDelegate ResultCallback = FCommonMessagingResultDelegate());
-	UE_API virtual void ShowError(UCommonGameDialogDescriptor* DialogDescriptor, FCommonMessagingResultDelegate ResultCallback = FCommonMessagingResultDelegate());
+	UE_API virtual void ShowConfirmation(UCommonGameDialogDescriptor* DialogDescriptor, FCommonMessagingResultDelegate ResultCallback = FCommonMessagingResultDelegate(), FGameplayTag Layer = FGameplayTag());
+	UE_API virtual void ShowError(UCommonGameDialogDescriptor* DialogDescriptor, FCommonMessagingResultDelegate ResultCallback = FCommonMessagingResultDelegate(), FGameplayTag Layer = FGameplayTag());
 
-private:
-
+protected:
+	UPROPERTY(Transient)
+	TSubclassOf<UCommonGameDialog> ConfirmationDialogClass;
+	UPROPERTY(Transient)
+	TSubclassOf<UCommonGameDialog> ErrorDialogClass;
+	UPROPERTY(Transient)
+	FGameplayTag DefaultLayer;
 };
 
 #undef UE_API

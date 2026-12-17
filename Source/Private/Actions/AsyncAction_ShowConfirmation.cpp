@@ -1,5 +1,4 @@
 // Copyright Epic Games, Inc. All Rights Reserved.
-// Use of this file is governed by the Unreal Engine End User License Agreement in LICENSE.txt (https://www.unrealengine.com/eula), unless a custom license from Epic governs your use.
 
 #include "Actions/AsyncAction_ShowConfirmation.h"
 
@@ -14,31 +13,36 @@ UAsyncAction_ShowConfirmation::UAsyncAction_ShowConfirmation(const FObjectInitia
 {
 }
 
-UAsyncAction_ShowConfirmation* UAsyncAction_ShowConfirmation::ShowConfirmationYesNo(UObject* InWorldContextObject, FText Title, FText Message)
+UAsyncAction_ShowConfirmation* UAsyncAction_ShowConfirmation::ShowConfirmationYesNo(UObject* InWorldContextObject, FText Title, FText Message,
+	FGameplayTag InLayer)
 {
 	UAsyncAction_ShowConfirmation* Action = NewObject<UAsyncAction_ShowConfirmation>();
 	Action->WorldContextObject = InWorldContextObject;
 	Action->Descriptor = UCommonGameDialogDescriptor::CreateConfirmationYesNo(Title, Message);
+	Action->Layer = InLayer;
 	Action->RegisterWithGameInstance(InWorldContextObject);
 
 	return Action;
 }
 
-UAsyncAction_ShowConfirmation* UAsyncAction_ShowConfirmation::ShowConfirmationOkCancel(UObject* InWorldContextObject, FText Title, FText Message)
+UAsyncAction_ShowConfirmation* UAsyncAction_ShowConfirmation::ShowConfirmationOkCancel(UObject* InWorldContextObject, FText Title, FText Message,
+	FGameplayTag InLayer)
 {
 	UAsyncAction_ShowConfirmation* Action = NewObject<UAsyncAction_ShowConfirmation>();
 	Action->WorldContextObject = InWorldContextObject;
 	Action->Descriptor = UCommonGameDialogDescriptor::CreateConfirmationOkCancel(Title, Message);
+	Action->Layer = InLayer;
 	Action->RegisterWithGameInstance(InWorldContextObject);
 
 	return Action;
 }
 
-UAsyncAction_ShowConfirmation* UAsyncAction_ShowConfirmation::ShowConfirmationCustom(UObject* InWorldContextObject, UCommonGameDialogDescriptor* Descriptor)
+UAsyncAction_ShowConfirmation* UAsyncAction_ShowConfirmation::ShowConfirmationCustom(UObject* InWorldContextObject, UCommonGameDialogDescriptor* Descriptor, FGameplayTag InLayer)
 {
 	UAsyncAction_ShowConfirmation* Action = NewObject<UAsyncAction_ShowConfirmation>();
 	Action->WorldContextObject = InWorldContextObject;
 	Action->Descriptor = Descriptor;
+	Action->Layer = InLayer;
 	Action->RegisterWithGameInstance(InWorldContextObject);
 
 	return Action;
@@ -70,7 +74,7 @@ void UAsyncAction_ShowConfirmation::Activate()
 		if (UCommonMessagingSubsystem* Messaging = TargetLocalPlayer->GetSubsystem<UCommonMessagingSubsystem>())
 		{
 			FCommonMessagingResultDelegate ResultCallback = FCommonMessagingResultDelegate::CreateUObject(this, &UAsyncAction_ShowConfirmation::HandleConfirmationResult);
-			Messaging->ShowConfirmation(Descriptor, ResultCallback);
+			Messaging->ShowConfirmation(Descriptor, ResultCallback, Layer);
 			return;
 		}
 	}

@@ -1,5 +1,4 @@
 // Copyright Epic Games, Inc. All Rights Reserved.
-// Use of this file is governed by the Unreal Engine End User License Agreement in LICENSE.txt (https://www.unrealengine.com/eula), unless a custom license from Epic governs your use.
 
 #include "CommonUIExtensions.h"
 
@@ -67,6 +66,10 @@ UCommonActivatableWidget* UCommonUIExtensions::PushContentToLayer_ForPlayer(cons
 			if (UPrimaryGameLayout* RootLayout = Policy->GetRootLayout(CastChecked<UCommonLocalPlayer>(LocalPlayer)))
 			{
 				return RootLayout->PushWidgetToLayerStack(LayerName, WidgetClass);
+			}
+			else
+			{
+				UE_LOG(LogTemp, Error, TEXT("Primary layout not valid"));
 			}
 		}
 	}

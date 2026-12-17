@@ -1,5 +1,4 @@
 // Copyright Epic Games, Inc. All Rights Reserved.
-// Use of this file is governed by the Unreal Engine End User License Agreement in LICENSE.txt (https://www.unrealengine.com/eula), unless a custom license from Epic governs your use.
 
 #pragma once
 
@@ -22,13 +21,13 @@ class UObject;
  * If you just need the basic functionality you will start by sublcassing this
  * subsystem in your own game.
  */
-UCLASS(MinimalAPI, Abstract, config = Game)
+UCLASS(MinimalAPI, Abstract)
 class UGameUIManagerSubsystem : public UGameInstanceSubsystem
 {
 	GENERATED_BODY()
 	
 public:
-	UGameUIManagerSubsystem() { }
+	UE_API UGameUIManagerSubsystem() {};
 	
 	UE_API virtual void Initialize(FSubsystemCollectionBase& Collection) override;
 	UE_API virtual void Deinitialize() override;
@@ -47,9 +46,6 @@ protected:
 private:
 	UPROPERTY(Transient)
 	TObjectPtr<UGameUIPolicy> CurrentPolicy = nullptr;
-
-	UPROPERTY(config, EditAnywhere)
-	TSoftClassPtr<UGameUIPolicy> DefaultUIPolicyClass;
 };
 
 #undef UE_API

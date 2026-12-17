@@ -1,5 +1,4 @@
 // Copyright Epic Games, Inc. All Rights Reserved.
-// Use of this file is governed by the Unreal Engine End User License Agreement in LICENSE.txt (https://www.unrealengine.com/eula), unless a custom license from Epic governs your use.
 
 #pragma once
 
@@ -54,7 +53,7 @@ public:
 	bool operator==(const ULocalPlayer* OtherLocalPlayer) const { return LocalPlayer == OtherLocalPlayer; }
 };
 
-UCLASS(MinimalAPI, Abstract, Blueprintable, Within = GameUIManagerSubsystem)
+UCLASS(MinimalAPI, Within = GameUIManagerSubsystem)
 class UGameUIPolicy : public UObject
 {
 	GENERATED_BODY()
@@ -91,9 +90,6 @@ protected:
 private:
 	ELocalMultiplayerInteractionMode LocalMultiplayerInteractionMode = ELocalMultiplayerInteractionMode::PrimaryOnly;
 
-	UPROPERTY(EditAnywhere)
-	TSoftClassPtr<UPrimaryGameLayout> LayoutClass;
-
 	UPROPERTY(Transient)
 	TArray<FRootViewportLayoutInfo> RootViewportLayouts;
 
@@ -101,7 +97,7 @@ private:
 	UE_API void NotifyPlayerAdded(UCommonLocalPlayer* LocalPlayer);
 	UE_API void NotifyPlayerRemoved(UCommonLocalPlayer* LocalPlayer);
 	UE_API void NotifyPlayerDestroyed(UCommonLocalPlayer* LocalPlayer);
-
+	
 	friend class UGameUIManagerSubsystem;
 };
 

@@ -1,8 +1,8 @@
 // Copyright Epic Games, Inc. All Rights Reserved.
-// Use of this file is governed by the Unreal Engine End User License Agreement in LICENSE.txt (https://www.unrealengine.com/eula), unless a custom license from Epic governs your use.
 
 #include "GameUIManagerSubsystem.h"
 
+#include "CommonGameDevSetting.h"
 #include "Engine/GameInstance.h"
 #include "GameUIPolicy.h"
 
@@ -15,11 +15,15 @@ void UGameUIManagerSubsystem::Initialize(FSubsystemCollectionBase& Collection)
 {
 	Super::Initialize(Collection);
 
-	if (!CurrentPolicy && !DefaultUIPolicyClass.IsNull())
+	if (const UCommonGameDevSetting* DevSetting = GetDefault<UCommonGameDevSetting>())
 	{
-		TSubclassOf<UGameUIPolicy> PolicyClass = DefaultUIPolicyClass.LoadSynchronous();
-		SwitchToPolicy(NewObject<UGameUIPolicy>(this, PolicyClass));
+		if (!CurrentPolicy && !DevSetting->UIPolicyClass.IsNull())
+		{
+			TSubclassOf<UGameUIPolicy> PolicyClass = DevSetting->UIPolicyClass.LoadSynchronous();
+			SwitchToPolicy(NewObject<UGameUIPolicy>(this, PolicyClass));
+		}
 	}
+	
 }
 
 void UGameUIManagerSubsystem::Deinitialize()
@@ -47,6 +51,7 @@ void UGameUIManagerSubsystem::NotifyPlayerAdded(UCommonLocalPlayer* LocalPlayer)
 {
 	if (ensure(LocalPlayer) && CurrentPolicy)
 	{
+		UE_LOG(LogTemp, Warning, TEXT("NotifyPlayerAdded UI manager"));
 		CurrentPolicy->NotifyPlayerAdded(LocalPlayer);
 	}
 }
